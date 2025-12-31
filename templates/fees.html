@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Fees · Sports Academy{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Fees</h2>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form class="row g-3" method="post" action="{{ url_for('add_fee') }}">
+            <div class="col-md-3">
+                <label class="form-label" for="player_id">Player</label>
+                <select id="player_id" name="player_id" class="form-select" required>
+                    <option value="">-- Select player --</option>
+                    {% for p in players %}
+                        <option value="{{ p[0] }}">{{ p[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="amount">Amount</label>
+                <input type="number" step="0.01" id="amount" name="amount" class="form-control" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="payment_date">Payment Date</label>
+                <input type="date" id="payment_date" name="payment_date" class="form-control" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="status">Status</label>
+                <select id="status" name="status" class="form-select" required>
+                    <option value="Paid">Paid</option>
+                    <option value="Unpaid">Unpaid</option>
+                </select>
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Player</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% if fees %}
+                    {% for f in fees %}
+                    <tr>
+                        <td>{{ f[0] }}</td>
+                        <td>{{ f[1] }}</td>
+                        <td>{{ f[2] }}</td>
+                        <td>{{ f[3] }}</td>
+                        <td>
+                            {% if f[4] == 'Paid' %}
+                                <span class="badge bg-success">Paid</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Unpaid</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">No fee records.</td>
+                    </tr>
+                {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

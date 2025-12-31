@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard · Sports Academy{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 dashboard-title">
+    <div class="d-flex align-items-center gap-3">
+        <i class="fa-solid fa-dumbbell text-white"></i>
+        <div>
+            <h2 class="mb-0">Dashboard</h2>
+            <p class="text-muted mb-0 small">Live overview of your sports academy</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <a href="{{ url_for('players') }}" class="card-link-wrapper">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Players</h5>
+                    <p class="display-6 mb-1">{{ counts.players }}</p>
+                    <p class="text-muted mb-0">Registered players</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="{{ url_for('coaches') }}" class="card-link-wrapper">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Coaches</h5>
+                    <p class="display-6 mb-1">{{ counts.coaches }}</p>
+                    <p class="text-muted mb-0">Active coaches</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="{{ url_for('sessions') }}" class="card-link-wrapper">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Upcoming Sessions</h5>
+                    <p class="display-6 mb-1">{{ counts.sessions }}</p>
+                    <p class="text-muted mb-0">Scheduled training sessions</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <a href="{{ url_for('matches') }}" class="card-link-wrapper">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Recent Matches</h5>
+                <ul class="list-group list-group-flush small">
+                    {% if recent_matches %}
+                        {% for m in recent_matches %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>{{ m[1] }} vs {{ m[2] }}</span>
+                                <span class="text-muted">{{ m[0] }}</span>
+                            </li>
+                        {% endfor %}
+                    {% else %}
+                        <li class="list-group-item text-muted">No matches recorded yet.</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+        </a>
+    </div>
+    <div class="col-md-6">
+        <a href="{{ url_for('fees') }}" class="card-link-wrapper">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Pending Fees</h5>
+                <ul class="list-group list-group-flush small">
+                    {% if pending_fees %}
+                        {% for f in pending_fees %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Player #{{ f[0] }}</span>
+                                <span class="badge bg-warning text-dark">{{ f[1] }} due</span>
+                            </li>
+                        {% endfor %}
+                    {% else %}
+                        <li class="list-group-item text-muted">No pending fees.</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports · Sports Academy{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 dashboard-title">
+    <div class="d-flex align-items-center gap-3">
+        <i class="fa-solid fa-chart-line text-white"></i>
+        <div>
+            <h2 class="mb-0">Reports & Performance</h2>
+            <p class="text-muted mb-0 small">Match stats, attendance, and fee summaries</p>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <h5 class="card-title mb-3">Record Match Performance</h5>
+        <form class="row g-3" method="post" action="{{ url_for('add_performance') }}">
+            <div class="col-md-3">
+                <label class="form-label" for="player_id">Player</label>
+                <select id="player_id" name="player_id" class="form-select" required>
+                    <option value="">-- Select player --</option>
+                    {% for p in players %}
+                        <option value="{{ p[0] }}">{{ p[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="match_id">Match</label>
+                <select id="match_id" name="match_id" class="form-select" required>
+                    <option value="">-- Select match --</option>
+                    {% for m in matches %}
+                        <option value="{{ m[0] }}">{{ m[1] }} vs {{ m[2] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="minutes_played">Minutes</label>
+                <input type="number" id="minutes_played" name="minutes_played" min="0" class="form-control">
+            </div>
+            <div class="col-md-1">
+                <label class="form-label" for="goals">Goals</label>
+                <input type="number" id="goals" name="goals" min="0" class="form-control">
+            </div>
+            <div class="col-md-1">
+                <label class="form-label" for="assists">Assists</label>
+                <input type="number" id="assists" name="assists" min="0" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="rating">Rating</label>
+                <input type="number" id="rating" name="rating" min="0" max="10" step="0.1" class="form-control">
+            </div>
+            <div class="col-md-12">
+                <label class="form-label" for="injury_note">Injury Note (optional)</label>
+                <input type="text" id="injury_note" name="injury_note" class="form-control" placeholder="e.g., Minor ankle sprain">
+            </div>
+            <div class="col-12 d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary">Save Performance</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Match</th>
+                                <th>Player</th>
+                                <th>Min</th>
+                                <th>G</th>
+                                <th>A</th>
+                                <th>Rating</th>
+                                <th>Injury</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% if performance_rows %}
+                            {% for r in performance_rows %}
+                            <tr>
+                                <td>{{ r[2] }}</td>
+                                <td>{{ r[3] }}</td>
+                                <td>{{ r[1] }}</td>
+                                <td>{{ r[4] }}</td>
+                                <td>{{ r[5] }}</td>
+                                <td>{{ r[6] }}</td>
+                                <td>{{ r[7] }}</td>
+                                <td>{{ r[8] }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">No performance data yet.</td>
+                            </tr>
+                        {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0 align-middle small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Player</th>
+                                <th>Paid</th>
+                                <th>Unpaid</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% if fee_summary %}
+                            {% for f in fee_summary %}
+                            <tr>
+                                <td>{{ f[1] }}</td>
+                                <td>{{ f[3] }}</td>
+                                <td>{{ f[4] }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-3">No fee data.</td>
+                            </tr>
+                        {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0 align-middle small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Player</th>
+                                <th>Sessions</th>
+                                <th>Present</th>
+                                <th>%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% if attendance_summary %}
+                            {% for a in attendance_summary %}
+                            <tr>
+                                <td>{{ a[1] }}</td>
+                                <td>{{ a[2] }}</td>
+                                <td>{{ a[3] }}</td>
+                                <td>{{ a[4] }}%</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-3">No attendance data.</td>
+                            </tr>
+                        {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
